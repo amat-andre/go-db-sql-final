@@ -44,12 +44,11 @@ func TestAddGetDelete(t *testing.T) {
 	require.NotEmpty(t, id)
 
 	// get
+	parcel.Number = id
+
 	p, err := store.Get(id)
 	require.NoError(t, err)
-	require.Equal(t, parcel.Client, p.Client)
-	require.Equal(t, parcel.Status, p.Status)
-	require.Equal(t, parcel.Address, p.Address)
-	require.Equal(t, parcel.CreatedAt, p.CreatedAt)
+	require.Equal(t, parcel, p)
 
 	// delete
 	err = store.Delete(id)
@@ -109,7 +108,7 @@ func TestSetStatus(t *testing.T) {
 	// check
 	p, err := store.Get(id)
 	require.NoError(t, err)
-	require.Equal(t, p.Status, ParcelStatusSent)
+	require.Equal(t, ParcelStatusSent, p.Status)
 }
 
 // TestGetByClient проверяет получение посылок по идентификатору клиента
